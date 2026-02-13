@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Creative Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>PORT<span>FOLIO</span></h1>
+  <p>Welcome to my creative world ✨</p>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="profile">
+    <img src="https://i.pravatar.cc/300" />
+    <h2>Hello!</h2>
+  </div>
+
+  <div class="bio">
+    <p>
+      I'm a creative designer passionate about digital visuals,
+      storytelling & illustration. I design engaging experiences
+      for both print and web.
+    </p>
+
+    <h3>Technical Skills</h3>
+    <div class="skills">
+      <span>Photoshop</span>
+      <span>Illustrator</span>
+      <span>Canva</span>
+      <span>Lightroom</span>
+      <span>After Effects</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <h2>Experience & Affiliation</h2>
+
+  <div class="exp-container">
+    <div class="exp-card pink">
+      <ul>
+        <li>Creative Director – 2025</li>
+        <li>Graphic Designer – 2024</li>
+        <li>Production Designer – 2023</li>
+        <li>Freelancer – Present</li>
+      </ul>
+    </div>
+
+    <div class="exp-card glass">
+      <ul>
+        <li>Art Intern – 2024</li>
+        <li>Visual Artist – 2023</li>
+        <li>Illustrator – 2022</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT MENU -->
+<section class="toc">
+  <h2>TABLE OF CONTENT</h2>
+  <div class="btns">
+    <button>Brand Identity</button>
+    <button>Social Media</button>
+    <button>Posters</button>
+    <button>Photography</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+<style>
+
+    body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(130deg,#4a1032,#1a0924);
+  color:white;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:70px 20px;
+}
+
+.hero h1{
+  font-size:80px;
+  color:#ff4f7b;
+}
+
+.hero span{
+  color:#ffc107;
+}
+
+.hero p{
+  opacity:.8;
+}
+
+/* INTRO */
+.intro{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+  padding:50px;
+}
+
+.profile img{
+  width:250px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.skills span{
+  background:#ff4f7b;
+  padding:8px 15px;
+  margin:6px;
+  border-radius:20px;
+  display:inline-block;
+}
+
+/* EXPERIENCE */
+.experience{
+  text-align:center;
+  padding:60px;
+}
+
+.exp-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:40px;
+}
+
+.exp-card{
+  padding:30px;
+  width:300px;
+  border-radius:20px;
+  transition:.4s;
+}
+
+.exp-card:hover{
+  transform:translateY(-10px);
+}
+
+.pink{
+  background:#ff4f7b;
+}
+
+.glass{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+}
+
+/* BUTTON SECTION */
+.toc{
+  text-align:center;
+  padding:60px;
+}
+
+.btns button{
+  padding:14px 30px;
+  border:none;
+  margin:12px;
+  border-radius:30px;
+  background:#ff4f7b;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btns button:hover{
+  background:#ffc107;
+  color:black;
+}
+
+</style>
+</body>
+</html>

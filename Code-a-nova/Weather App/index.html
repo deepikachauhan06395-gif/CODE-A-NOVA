@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 70%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+.weather-info {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeatherByCity()">Search</button>
+
+    <div class="weather-info">
+        <h3 id="cityName"></h3>
+        <p id="temp"></p>
+        <p id="humidity"></p>
+        <p id="wind"></p>
+        <p id="condition"></p>
+    </div>
+</div>
+
+<script>
+const apiKey = "1e3e8f230b6064d27976e41163a82b77";
+
+/* ---------- AUTO LOAD CURRENT LOCATION ---------- */
+window.onload = () => {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+    }
+};
+
+function showPosition(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    getWeatherByCoords(lat, lon);
+}
+
+/* ---------- WEATHER BY COORDINATES ---------- */
+async function getWeatherByCoords(lat, lon) {
+    const url =
+      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+    displayWeather(data);
+}
+
+/* ---------- WEATHER BY CITY SEARCH ---------- */
+async function getWeatherByCity() {
+    const city = document.getElementById("city").value;
+    if (!city) return alert("Enter city name");
+
+    const url =
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+    displayWeather(data);
+}
+
+/* ---------- DISPLAY WEATHER ---------- */
+function displayWeather(data) {
+    document.getElementById("cityName").innerText = data.name;
+    document.getElementById("temp").innerText =
+        "Temperature: " + data.main.temp + " °C";
+    document.getElementById("humidity").innerText =
+        "Humidity: " + data.main.humidity + "%";
+    document.getElementById("wind").innerText =
+        "Wind Speed: " + data.wind.speed + " m/s";
+    document.getElementById("condition").innerText =
+        "Condition: " + data.weather[0].main;
+}
+</script>
+
+</body>
+</html>
